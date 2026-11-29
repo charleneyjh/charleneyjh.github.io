@@ -1,4 +1,16 @@
 /* Audience Activation case study: builds on the Profiles Insights styles (pi.css). */
+.aa-usability-decision { margin-top: 16px; }
+.aa-research-impact { margin-top: 16px; }
+.aa-usability-decision .aa-debate { margin-top: 0 !important; }
+.pi-lightbox__body > img { border: 0; border-radius: 0; box-shadow: none; }
+.aa-call-comparison { margin-top: 32px; }
+.aa-before-image, .aa-action-highlight { position: relative; overflow: hidden; }
+.aa-call-comparison .aa-before-image img { display: block; margin-top: -1.66%; }
+.aa-action-highlight { aspect-ratio: 852 / 415; }
+.aa-call-comparison .aa-action-highlight img { display: block; width: 100%; margin: 0; height: auto; }
+.aa-call-comparison .pi-shot { overflow: visible; }
+.aa-call-comparison img[src="img/concept-call-type.webp"] { width: 102.08%; max-width: none; margin-left: -2.08%; clip-path: inset(0 0 0 2.03%); }
+.aa-call-comparison img[src="img/after-flow.webp"] { width: 111.14%; max-width: none; margin-left: -5.52%; clip-path: inset(0 5.06% 0 4.97%); }
 
 /* Screenshots exported with their own shadow and padding */
 .aa-bare img { border: 0; border-radius: 0; box-shadow: none; background: none; }
@@ -139,8 +151,9 @@ ol.pi-list { padding-left: 24px; list-style: decimal; }
 .aa-gantt__track i, .aa-gantt__track i.aa-gantt__dev { background: linear-gradient(90deg, #bfe3d6, #a3d4c2); }
 .aa-gantt__body::after { display: none; }
 .aa-gantt__launch { position: absolute; top: 50%; left: calc(var(--at) / 6 * 100%); display: flex; align-items: center; gap: 4px; font-size: 13px; font-style: normal; font-weight: 600; color: var(--pi-ink); white-space: nowrap; transform: translateY(-50%); }
-.aa-role { grid-template-columns: repeat(3, auto); justify-content: space-between; }
-.aa-role li { white-space: nowrap; }
+.aa-role { width: 100%; max-width: 980px; margin-left: auto; margin-right: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.aa-role > div { min-width: 0; }
+.aa-role li { white-space: normal; }
 @media (max-width: 760px) {
   .aa-gantt__launch span { display: none; }
   .aa-role { grid-template-columns: 1fr; }
@@ -169,3 +182,35 @@ ol.pi-list { padding-left: 24px; list-style: decimal; }
   .aa-docs { min-height: 0; display: grid; gap: 16px; }
   .aa-docs .pi-shot { position: static; width: 100% !important; }
 }
+
+/* Consistent screenshot shadows, including cropped comparisons. */
+.pi-shot img, .pi-hero__shot img, .aa-docs .pi-shot img { box-shadow: var(--pi-shadow); }
+.aa-before-image, .aa-action-highlight { box-shadow: var(--pi-shadow); }
+.aa-before-image img, .aa-action-highlight img { box-shadow: none; }
+.pi-lightbox__body > img { border: 0; box-shadow: none; }
+
+/* Follow the option screenshots' transparent contours without a rectangular backdrop. */
+.pi-tabs .pi-shot.aa-bare img { background: transparent; box-shadow: none; filter: drop-shadow(0 10px 13px rgb(0 35 50 / 13%)); }
+
+/* Editorial concept-testing quotation. */
+#concept .aa-editorial-quote { position: relative; border: 0; padding: 20px 0 0 72px; }
+.aa-editorial-quote__mark { position: absolute; top: 0; left: 0; color: #e88a35; font-family: Georgia, serif; font-size: 112px; line-height: 1; font-style: normal; }
+@media (max-width: 600px) {
+  #concept .aa-editorial-quote { padding-left: 48px; }
+  .aa-editorial-quote__mark { font-size: 80px; }
+}
+
+/* Preserve transparent padding around usability-testing screenshots. */
+#usability .aa-iter img { background: transparent; box-shadow: none; filter: drop-shadow(0 10px 13px rgb(0 35 50 / 13%)); }
+
+#usability .aa-iter figcaption { margin-top: 10px; padding: 0; text-align: left; }
+
+#usability .aa-iter { column-gap: 40px; row-gap: 32px; }
+
+#usability p + .aa-iter { margin-top: 24px; }
+
+#alignment .aa-feedback-caption { margin: 0 0 8px; font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--pi-soft); }
+
+.aa-reflections h4 { font-size: 20px; line-height: 1.4; margin-bottom: 12px; }
+
+#role .pi-wrap > p + .aa-gantt { margin-top: 20px; }

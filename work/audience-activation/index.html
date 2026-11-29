@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/fonts/portfolio-fonts.css?v=figtree1">
   <link rel="stylesheet" href="../profiles-insights/pi.css?v=hero1">
-  <link rel="stylesheet" href="audience.css?v=15">
+  <link rel="stylesheet" href="audience.css?v=40">
   <link rel="stylesheet" href="../../assets/glass-cursor.css?v=7">
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -38,7 +38,6 @@
       <li><a href="#research">Research</a></li>
       <li><a href="#metric">North star metric</a></li>
       <li><a href="#concept">Concept testing</a></li>
-      <li><a href="#iterations">Iterations</a></li>
       <li><a href="#usability">Usability testing</a></li>
       <li><a href="#alignment">Cross-team work</a></li>
       <li><a href="#final-design">Walkthrough</a></li>
@@ -56,7 +55,7 @@
       <div class="pi-overview">
         <div>
           <h2>Overview</h2>
-          <p>I designed a unified audience activation design pattern for two Segment audiences, classic and linked, so users could send an audience to downstream tools in one guided setup.</p>
+          <p>I redesigned audience activation in Segment, bringing setup across disconnected pages into one guided flow for Classic and Linked Audiences.</p>
         </div>
         <div>
           <h2>My team</h2>
@@ -76,13 +75,8 @@
     <!-- Problem -->
     <section class="pi-section pi-section--muted" id="problem"><div class="pi-wrap">
       <h2>The problem</h2>
-      <p>Linked audiences, Segment's top priority for 2024, couldn't launch without an activation flow. And activation was already a pain point for classic audiences:</p>
-      <ul class="pi-list">
-        <li><strong>~20% of audience support tickets</strong> came from activation confusion</li>
-        <li><strong>42 product gaps</strong> were filed on audience activation, tied to <strong>$34M</strong> in ARR</li>
-      </ul>
-      <h3>Goal</h3>
-      <p class="pi-statement aa-ask">Design one unified activation flow for both classic and linked audiences.</p>
+      <p>Customers struggled to complete audience activation in Segment, often believing setup was finished before their data could flow. Activation confusion accounted for roughly <strong>20%</strong> of audience-related support tickets, and <strong>42</strong> activation-related product gaps were associated with accounts representing <strong>$34M</strong> in ARR.</p>
+      <p>Linked Audiences, a top company priority for 2024, also needed an activation flow to launch. <strong>We had an opportunity to establish a shared experience across both audience types while addressing the existing friction.</strong></p>
     </div></section>
 
     <!-- Current experience -->
@@ -106,7 +100,8 @@
       <div class="pi-block pi-row">
         <div>
           <h3>Done, or not done?</h3>
-          <p>Most customers turned on their audience in Engage settings and thought they were done. They didn't know the rest of the activation setup lived on a different page. The disjointed UI didn't match users' expectations and contributed to ~20% of audience-related support tickets.</p>
+          <p>Customers enabled “Send Track” or “Send Identify” in Engage and believed their audience was ready to sync. However, the data wouldn’t flow until they configured mappings in Connections, a separate area of Segment. That mapping flow was generic, with no context about the audience being sent.</p>
+          <p>The disjointed UI didn't match users' expectations and contributed to ~20% of audience-related support tickets.</p>
         </div>
         <div class="pi-grid pi-grid--2 aa-legacy">
           <figure class="pi-shot pi-shot--labelled">
@@ -125,6 +120,7 @@
     <!-- Timeline and role -->
     <section class="pi-section pi-section--muted" id="role"><div class="pi-wrap">
       <h2>Timeline and my role</h2>
+      <p>I was the sole designer on the Classic audience team, working closely with the designer on the Linked audience team.</p>
       <div class="aa-gantt" role="img" aria-label="Project timeline from October 2023 to March 2024. Research: October to November. Design: October to December, and again in March. Product: October to November, and again in March. Development: January to February, then a scaled-back build and launch in March 2024.">
         <div class="aa-gantt__head" aria-hidden="true"><span></span><div class="aa-gantt__months"><span>Oct 2023</span><span>Nov</span><span>Dec</span><span>Jan 2024</span><span>Feb</span><span>Mar</span></div></div>
         <div class="aa-gantt__body">
@@ -135,30 +131,26 @@
         </div>
       </div>
 
-      <p>I was the sole designer on the Classic audience team, working closely with the designer on the Linked audience team.</p>
       <div class="pi-grid pi-grid--3 pi-plain aa-role">
         <div>
           <h3>Design</h3>
           <ul>
-            <li>Created user flows and wireframes</li>
-            <li>Built prototypes for research</li>
-            <li>Delivered high-fidelity mockups</li>
-            <li>Aligned across teams</li>
+            <li>Owned Classic Audiences activation design, from early concepts through detailed interactions</li>
+            <li>Partnered with the Linked Audiences designer to align shared flows and preserve necessary differences</li>
           </ul>
         </div>
         <div>
-          <h3>User research</h3>
+          <h3>Research and measurement</h3>
           <ul>
-            <li>Audited the current UX</li>
-            <li>Ran concept testing</li>
-            <li>Ran usability testing</li>
+            <li>Audited the existing experience and ran concept and usability testing to inform design decisions</li>
+            <li>Led a metrics workshop with my PM to define activation success and establish a baseline</li>
           </ul>
         </div>
         <div>
-          <h3>Development</h3>
+          <h3>Engineering collaboration</h3>
           <ul>
-            <li>Delivered pixel-perfect, implementable designs</li>
-            <li>Worked through edge cases with engineers</li>
+            <li>Worked through implementation constraints and edge cases with engineers</li>
+            <li>Facilitated cross-team discussions to simplify setup while addressing compute costs</li>
           </ul>
         </div>
       </div>
@@ -170,7 +162,7 @@
     <!-- Preliminary research -->
     <section class="pi-section" id="research"><div class="pi-wrap">
       <h2>Linked vs. classic audiences</h2>
-      <p>I started off this project by mapping the differences and similarities between classic audiences and linked audiences. The steps were the same: event triggers, enrichment and field mapping. The real difference was in the backend.</p>
+      <p>I started off this project by understanding the similarities and differences between classic and linked audience. Both audience types required the same core tasks. A shared interaction model could make setup consistent and reduce duplicated implementation. However, their backend relationships differed, so we needed to accommodate the differences within a consistent user experience.</p>
       <div class="aa-table-wrap">
         <table class="aa-table">
           <thead><tr><th></th><th scope="col">Linked audience</th><th scope="col">Classic audience</th></tr></thead>
@@ -189,9 +181,8 @@
       <div class="pi-row pi-row--center">
         <div>
           <h2>North star metric</h2>
-          <p>I led a metrics workshop with my PM to map out the experience of activating an audience, and we instrumented tracking in Mixpanel to establish a baseline.</p>
-          <p class="pi-statement aa-metric">Reduce time to value, from adding a destination to an audience to audience data flowing, by 25%.</p>
-          <p>The median time was ~70 hours across all destinations.</p>
+          <p>I led a metrics workshop with my PM to define how we would measure activation success. We mapped the journey from adding a destination to an audience through to audience data flowing, and instrumented tracking in Mixpanel to establish a baseline.</p>
+          <p>The median time to activation was approximately <strong>70</strong> hours across all destinations. <strong>Our target was to reduce that time by 25%.</strong></p>
         </div>
         <figure class="pi-shot"><img src="img/metrics-mapping.webp" alt="Mapping of the audience activation flows, from connecting a destination to configuring Actions, used to plan the tracking." width="998" height="1072" loading="lazy"></figure>
       </div>
@@ -200,23 +191,20 @@
     <!-- Target users -->
     <section class="pi-section" id="users"><div class="pi-wrap">
       <h2>Target users</h2>
-      <p>Technical marketers who build audiences in Segment and want to activate them in downstream tools for personalized campaigns.</p>
+      <p>Our initial target users were technical marketers who built audiences in Segment and wanted to sync them to downstream tools for personalized campaigns.</p>
     </div></section>
 
     <!-- Concept testing -->
     <section class="pi-section pi-section--muted" id="concept"><div class="pi-wrap">
       <h2>Design concept and testing</h2>
       <p>My concept was a full-page wizard that guides users through each step of activating their audience in one place. We presented the mocks to a few solutions engineers and the Segment marketing team.</p>
-      <p>The wizard format was well received by all participants. They felt the new design gave them a more streamlined and intuitive setup, and the steps of enriching the event, selecting an Action and configuring the mapping matched their workflow.</p>
+      <p>The wizard format was well received by all participants. They felt the new design gave them a more streamlined and intuitive setup, and the presented order matched the workflow. The research revealed that participants reused mappings across classic audiences, so preserving the many-to-one relationship was important to their workflow.</p>
 
-      <div class="pi-grid pi-grid--2 pi-quotes">
-        <blockquote class="pi-quote">
-          <p>"Creating the mapping in Salesforce mapping settings is a pain. I have to go to mapping settings and configure the event type as identify, the audience key, etc. <strong>This flow replaces that, right? The fact that it's inherited is great.</strong>"</p>
+      <div class="pi-quotes">
+        <blockquote class="pi-quote aa-editorial-quote">
+          <span class="aa-editorial-quote__mark" aria-hidden="true">“</span>
+          <p>Creating the mapping in Salesforce mapping settings is a pain. I have to go to mapping settings and configure the event type as identify, the audience key, etc. This flow replaces that, right? The fact that it's inherited is great.</p>
           <cite>— Principal advisory architect, Twilio</cite>
-        </blockquote>
-        <blockquote class="pi-quote">
-          <p>"I think it's straightforward and makes a lot of sense from my side. The redundancy comes in when we have to do the same things a bunch of times. <strong>I love it.</strong>"</p>
-          <cite>— Customer success product technical lead, Twilio</cite>
         </blockquote>
       </div>
 
@@ -234,53 +222,33 @@
           <div>
             <div data-panel>
               <h4>Enrichment and mapping as two steps</h4>
-              <p>We debated whether to make the setup more digestible by breaking it into steps, or to give users full visibility while configuring the event.</p>
+              <p>I explored separating enrichment and mapping into distinct steps to make setup more digestible, versus combining them so users could configure both in context.</p>
             </div>
             <div data-panel hidden>
               <h4>✅ Enrichment and mapping on one page</h4>
-              <p>Participants preferred this option. Configuring enrichment and mapping usually takes some back and forth, and they wanted to come back and edit both in one place.</p>
+              <p>Participants preferred this option. They needed to move back and forth between selecting data and mapping it to destination fields. I kept these tasks on one page to support that workflow.</p>
             </div>
           </div>
         </div>
       </div>
 
       <div class="pi-block">
-        <div class="pi-row">
-          <div>
-            <h3>Pain point: Track or Identify?</h3>
-            <p>Participants struggled to choose between a Track and an Identify call on the first step. They didn't understand the difference, or what it meant for the downstream tools.</p>
-          </div>
+        <h3>Let the Action determine the call type</h3>
+        <p>The initial concept asked users to choose Track or Identify before selecting an Action. Participants struggled with that distinction and instead relied on Action names and descriptions that matched their destination tool.</p>
+        <p>Further investigation showed that most Actions already had a default trigger defining the call type. I moved Action selection first and used that default to infer Track or Identify, keeping the explicit choice only for Actions without a default trigger.</p>
+        <div class="pi-row aa-call-comparison">
           <figure class="pi-shot pi-shot--labelled aa-bare">
-            <figcaption>What was presented</figcaption>
-            <img src="img/concept-call-type.webp" alt="The first wizard step as presented: choose between Audience entered and exited (a track event) or Audience membership changed (an identify event)." width="985" height="726" loading="lazy">
+            <figcaption>Before</figcaption>
+            <div class="aa-before-image"><img src="img/concept-call-type.webp" alt="The first wizard step as presented: choose between Audience entered and exited (a track event) or Audience membership changed (an identify event)." width="985" height="726" loading="lazy"></div>
           </figure>
-        </div>
-        <div class="pi-row">
           <div>
-            <h3>The Action already knows</h3>
-            <p>Users relied on the name and description of the Action to decide between Track and Identify, because that terminology (for example, "Update user profile" for Braze) matches the terminology in the destination tool. After some digging, we found that most Actions are built with a default trigger that already defines the call type.</p>
+            <figure class="pi-shot pi-shot--labelled aa-bare">
+              <figcaption>After</figcaption>
+              <div class="aa-action-highlight">
+                <img src="img/after-action-cropped.png" alt="Revised activation flow cropped to Select an Action and the beginning of Map events to destination." width="852" height="415" loading="lazy">
+              </div>
+            </figure>
           </div>
-          <div class="pi-grid pi-grid--2 aa-findings">
-            <figure class="pi-shot aa-bare"><img src="img/finding-action-names.webp" alt="Braze Actions: Track Event, Update User Profile and Track Purchase, each with a short description." width="1125" height="641" loading="lazy"></figure>
-            <figure class="pi-shot aa-bare"><img src="img/finding-default-trigger.webp" alt="Braze documentation: Update User Profile is a cloud Action whose default trigger is type = identify." width="1568" height="945" loading="lazy"></figure>
-          </div>
-        </div>
-      </div>
-    </div></section>
-
-    <!-- Iterations -->
-    <section class="pi-section" id="iterations"><div class="pi-wrap">
-      <h2>Design iteration</h2>
-      <div class="pi-row">
-        <div>
-          <ul class="pi-list">
-            <li>Removed the Track or Identify call selection as the first step.</li>
-            <li>Used the default trigger of the Action to infer a Track or Identify call.</li>
-            <li>Put event enrichment and mapping on the same page.</li>
-          </ul>
-        </div>
-        <div>
-          <figure class="pi-shot aa-bare aa-tall"><img src="img/after-flow.webp" alt="After: enrich, select an Action and map events on one page." width="947" height="1723" loading="lazy"></figure>
         </div>
       </div>
     </div></section>
@@ -288,43 +256,34 @@
     <!-- Usability testing -->
     <section class="pi-section pi-section--muted" id="usability"><div class="pi-wrap">
       <h2>Usability testing</h2>
-      <p>Given the major changes to the flow, we ran usability tests with 5 more external customers, and they revealed something surprising.</p>
-      <ul class="pi-list">
-        <li>The activation flow was intuitive and easy to follow. Pre-filling the event trigger and call type based on the selected Action matched users' workflow.</li>
-        <li>Previewing events wasn't enough. Sending a test event was a must-have, ideally with the ability to edit the user ID.</li>
-        <li>Technical users loved seeing the raw payload.</li>
-      </ul>
+      <p>Given the major changes to the flow, we ran usability tests with 5 more external customers, and they revealed something surprising. <strong>Marketers weren't the ones who activated the audience.</strong> We had always assumed Engage was a product for marketers. In the research, customers described a division of work: marketers built audiences, while data engineers configured activation. In some cases, engineers set up the first audience-to-destination configuration, and marketers copied and reused it.</p>
 
-      <div class="pi-block">
-        <h2>The surprise: marketers aren't the ones who activate audiences</h2>
-        <p>We had always assumed Engage was a product for marketers. The interviews showed something different. Audience activation was too technical for most marketers to set up. They usually built the audience and handed it off to a data engineer for activation. Sometimes data engineers set up the first audience-to-destination configuration, and marketers copied and reused it.</p>
-        <p class="pi-statement aa-debate">The debate: should we build for data engineers, or enable marketers to self-serve?</p>
-        <div class="aa-debate-points">
-          <p>Marketers are the experts in the downstream tools. Their technical level also varies with the tools they use. Some destinations, like Salesforce Marketing Cloud, need more technical knowledge.</p>
-          <p>The lack of role-based access control (RBAC) in Segment was a further barrier to marketer self-service.</p>
-        </div>
+      <div class="aa-usability-decision">
+        <p>The findings raised a scope question: should we improve activation for the people already doing it, or expand the experience so marketers could configure it independently? Research revealed that although marketers would like to be less dependent on the engineers, unlocking marketer self-service required more than changes to the activation flow, including role-based access control.</p>
+        <p class="aa-research-impact">I shared this finding with the Engage team, which kicked off foundational research into marketer self-service. RBAC was later added to their 2024 roadmap.</p>
         <div class="pi-grid pi-grid--2 pi-personas aa-principle">
           <div>
             <h4>Now</h4>
-            <p>Meet customers where they are in the product. Because of the technical nature of the flow, design for data engineers and technical marketers.</p>
+            <p>My PM and I agreed to meet customers where they were: data engineers were already configuring activation. Supporting that division of work let us address immediate activation needs.</p>
           </div>
           <div>
             <h4>Long term</h4>
-            <p>Marketers want less dependency on their data team, and the product isn't there yet. We need more foundational research on the marketer persona, RBAC requirements and the gaps in marketer self-service.</p>
+            <p>Explore how marketers could activate audiences with less dependence on data teams. This required foundational research into their workflows, permission needs, and the configurations they could safely reuse.</p>
           </div>
         </div>
       </div>
 
       <div class="pi-block">
         <h3>Design changes for technical users</h3>
+        <p>Research identified two gaps for technical users: inspecting the raw payload and actually sending a test event with an editable user ID. I made the raw payload visible by default and added test delivery so they could verify their configuration before enabling activation.</p>
         <div class="pi-grid pi-grid--2 aa-iter">
           <figure class="pi-shot aa-bare">
-            <img src="img/iter-raw-payload.webp" alt="Event preview showing the raw payload by default." width="1456" height="1000" loading="lazy">
-            <figcaption>Show the raw payload by default in the event preview.</figcaption>
+            <img src="img/iter-raw-payload-aligned.png" alt="Event preview showing the raw payload by default." width="1376" height="920" loading="lazy">
+            <figcaption>Raw payload shown by default</figcaption>
           </figure>
           <figure class="pi-shot aa-bare">
-            <img src="img/iter-test-event.webp" alt="Preview and test panel with an editable user ID and a Send test event to destination button." width="1943" height="1328" loading="lazy">
-            <figcaption>Send a test event, with an editable user ID.</figcaption>
+            <img src="img/iter-test-event-aligned.png" alt="Preview and test panel with an editable user ID and a Send test event to destination button." width="1843" height="1228" loading="lazy">
+            <figcaption>Test delivery with an editable user ID</figcaption>
           </figure>
         </div>
       </div>
@@ -342,8 +301,9 @@
       <div class="pi-block">
         <div class="pi-row">
           <div>
-            <h3>Address feedback #1</h3>
-            <p>I worked closely with the Linked audience designer on an end-to-end teardown of features and UI components across linked and classic audiences. We weighed bespoke UI against unified components, made the decisions together, and documented where the two products align and differ.</p>
+            <p class="aa-feedback-caption">Addressing feedback #1</p>
+            <h3>Aligning the experience across different architectures</h3>
+            <p>I worked with the Linked Audiences designer to make the activation flows as consistent as possible across different backend architectures. We reviewed the flows and components together, identifying where we could share UI and where differences were necessary. Classic Audiences supported reusing mappings across audiences, so we preserved that flexibility rather than forcing identical experiences.</p>
           </div>
           <div class="aa-teardown">
             <figure class="pi-shot aa-bare aa-teardown__map"><img src="img/teardown-map.webp" alt="End-to-end teardown in Figma: the linked and classic audience flows laid out side by side." width="655" height="1311" loading="lazy"></figure>
@@ -356,10 +316,11 @@
       <div class="pi-block">
         <div class="pi-row">
           <div>
-            <h3>Address feedback #2</h3>
-            <p><strong>Situation:</strong> I proposed removing the "connect destination" step from the audience creation flow. Audience activation now had its own flow, so keeping the step was redundant and gave users the false impression that their task was complete. The Audience compute team was concerned that, with the current logic, this would increase the cost of computing audiences.</p>
-            <p><strong>Action:</strong> I found out the reasoning behind the concern, brainstormed with engineers on ways to mitigate the risk, and proposed a few options for the team's input.</p>
-            <p><strong>Result:</strong> The team unanimously agreed with the proposal. The result was a unified, streamlined UX with a small backend change to the compute logic and no added risk. The engineering task was committed to the Audience compute team's Q1 backlog.</p>
+            <p class="aa-feedback-caption">Addressing feedback #2</p>
+            <h3>Removing a redundant step without increasing compute costs</h3>
+            <p><strong>Situation:</strong> I proposed removing the "connect destination" step from the audience creation flow. Audience activation now had its own flow, so keeping the step was redundant and gave users the false impression that their task was complete. The Audience Compute team raised concerns about increased compute costs.</p>
+            <p><strong>Action:</strong> I facilitated a discussion with the Compute team's engineer to understand the dependency and explore alternatives. Following our discussion, the engineer proposed a way to remove the step without increasing compute costs. I brought that idea back to my team alongside the other options for review.</p>
+            <p><strong>Result:</strong> My team agreed on an approach that streamlined the UX with a small backend change and no increase in compute costs. The engineering work was added to the Audience Compute team's Q1 roadmap.</p>
           </div>
           <div class="aa-docs">
             <figure class="pi-shot aa-bare"><img src="img/compute-doc.webp" alt="Proposal doc (blurred): remove the connect destination step from the classic audience creation flow." width="984" height="1252" loading="lazy"></figure>
@@ -405,17 +366,18 @@
     <!-- Pivot -->
     <section class="pi-section" id="pivot"><div class="pi-wrap">
       <h2>Pivot after the reduction in force</h2>
-      <p>Linked audiences launched with the new, unified UX pattern. But Segment had new priorities for 2024, and optimizing classic audiences wasn't one of them. Our engineering team was affected by the reduction in force in March, with 50% of the work still left.</p>
-      <p class="pi-statement aa-hmw">How might we still deliver customer value with a smaller team?</p>
+      <p>Linked Audiences launched with the unified activation flow. For Classic Audiences, roughly half the implementation remained when a March reduction in force reduced our engineering capacity and company priorities shifted. <strong>How might we still deliver customer value with a smaller team?</strong></p>
 
       <div class="pi-block pi-row">
         <div>
-          <h3>A quick win</h3>
-          <p>The goal was a low-risk UX improvement scoped to 2 engineering weeks.</p>
+          <h3>Making the remaining setup discoverable</h3>
+          <p>We scoped a smaller improvement to two engineering weeks, making the required mapping setup discoverable without completing the full wizard.</p>
+          <p>We shipped two changes:</p>
           <ul class="pi-list">
-            <li>Added a Mappings tab to the audience's destination side sheet that points users to configure mappings in Connections.</li>
-            <li>Cleaned up the audience settings side sheet with a clearer information architecture.</li>
+            <li>Added a Mappings tab linking users to the required configuration in Connections.</li>
+            <li>Reorganized the destination settings to make the setup easier to understand.</li>
           </ul>
+          <p>The smaller release improved discoverability, while configuration still spanned Engage and Connections.</p>
         </div>
         <div>
           <figure class="pi-shot"><img src="img/pivot-flow.webp?v=2" alt="Adding a destination to an audience, then clicking Add mapping in the new Matching mappings column, which opens the destination side sheet's Matching mappings tab with a link to add mappings in Connections." width="1200" height="853" loading="lazy"></figure>
@@ -429,18 +391,19 @@
       <ul class="pi-list">
         <li>Linked audiences launched with the new unified UX. All 18 beta customers onboarded successfully after the March launch and gave positive feedback. Audience activation was a core part of the Linked Audiences launch, which contributed millions of dollars in ARR.</li>
         <li>The scaled-back solution for classic audiences got a positive reaction from all cross-functional stakeholders. The change is small, but it's a step in the right direction, and the full design is validated and ready whenever classic audiences become a company priority again.</li>
+        <li>I shared the research findings with the Engage team, which kicked off foundational research into marketer self-service. RBAC was later added to their 2024 roadmap.</li>
       </ul>
 
       <div class="pi-block">
         <h2>Learnings and reflections</h2>
-        <div class="pi-grid pi-grid--2 pi-personas">
+        <div class="pi-grid pi-grid--2 pi-personas aa-reflections">
           <div>
-            <h4>Partnering with a team whose goals conflict</h4>
-            <p>Working with the Linked audience team came with a lot of friction, because the two teams had different goals: faster time to market with a pilot product, versus migrating existing customers without introducing regressions. If I did this again, I would engage the Linked audience team at a later phase, once their focus had shifted to feature parity with classic audiences.</p>
+            <h4>Align on constraints before converging on UI</h4>
+            <p>The Linked Audiences team needed to launch a new product quickly, while our team needed to preserve existing workflows without introducing regressions. A shared design didn't mean the teams could take on the same scope at the same time. Next time, I would agree on shared launch needs earlier while allowing different delivery scopes, making clear what needed to be consistent at launch and what could converge later.</p>
           </div>
           <div>
-            <h4>Foundational persona research matters</h4>
-            <p>Segment lacked foundational research on the target persona, and for most of the project we worked under the wrong assumption. We course-corrected quickly, but valuable time was lost.</p>
+            <h4>Validate who owns the task early</h4>
+            <p>We initially designed for marketers, but research showed that data engineers often configured activation. This changed which capabilities we prioritized. Next time, I would investigate task ownership and handoffs earlier, rather than assuming the product’s target persona performed every step.</p>
           </div>
         </div>
       </div>
