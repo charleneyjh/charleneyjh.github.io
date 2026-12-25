@@ -109,7 +109,7 @@ function draw() {
 
 function drawLink() {
   const tag = $('tag').value.toLowerCase().trim().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
-  $('link').textContent = `${location.origin}/${tag ? `?for=${tag}` : ''}`;
+  $('link').textContent = tag ? `${location.origin}/?for=${tag}` : '';
   $('copy').disabled = !tag;
 }
 
