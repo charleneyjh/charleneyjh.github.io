@@ -22,7 +22,7 @@ button[aria-pressed=true]{background:var(--wash);border-color:var(--accent);font
 .box{overflow-x:auto;background:var(--raised);border:1px solid var(--line);border-radius:12px}
 .bar{justify-content:space-between;margin:24px 0 16px}.check{cursor:pointer;min-height:44px}.check{gap:10px}.check input{flex:none;min-height:0;width:20px;height:20px;accent-color:var(--accent)}
 .user{background:var(--raised);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
-.user summary{display:grid;grid-template-columns:minmax(0,2.2fr) 110px minmax(0,1.3fr) minmax(0,1.2fr) 16px;gap:16px;align-items:center;padding:14px 16px;cursor:pointer;list-style:none;border-radius:12px}
+.user summary{display:grid;grid-template-columns:minmax(0,2fr) 96px minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.2fr) 16px;gap:16px;align-items:center;padding:14px 16px;cursor:pointer;list-style:none;border-radius:12px}
 .user summary::-webkit-details-marker{display:none}.user summary:after{content:'';width:8px;height:8px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .user[open] summary:after{transform:rotate(225deg)}
 .user b{display:block;font-weight:600;overflow-wrap:anywhere}small{display:block;color:var(--soft);font-size:13px;font-weight:400}
@@ -31,8 +31,8 @@ button[aria-pressed=true]{background:var(--wash);border-color:var(--accent);font
 .visit ol{list-style:none;margin:0;padding:0}.visit li{display:flex;justify-content:space-between;gap:16px;padding:6px 0}.visit li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:12px 16px;vertical-align:top;border-top:1px solid var(--line)}
 thead th{border:0;font-size:13px;color:var(--soft);font-weight:500}tbody th{font-weight:600;min-width:180px}.num{white-space:nowrap;font-variant-numeric:tabular-nums}
-@media(max-width:640px){.user summary{grid-template-columns:minmax(0,1fr) auto 16px;gap:4px 12px}.user summary>:nth-child(3),.user summary>:nth-child(4){grid-column:1/3}.user summary:after{grid-column:3;grid-row:1}}
-.empty{padding:24px 16px;margin:0}
+@media(max-width:640px){.user summary{grid-template-columns:minmax(0,1fr) auto 16px;gap:4px 12px}.user summary>:nth-child(3),.user summary>:nth-child(4),.user summary>:nth-child(5){grid-column:1/3}.user summary:after{grid-column:3;grid-row:1}}
+#source-note{margin-top:12px}.empty{padding:24px 16px;margin:0}
 code{font-size:14px;overflow-wrap:anywhere}
 </style>
 </head>
@@ -50,11 +50,14 @@ code{font-size:14px;overflow-wrap:anywhere}
     <div class="row" role="group" aria-label="Group by">
       <button data-group="users" aria-pressed="true">By user</button>
       <button data-group="events" aria-pressed="false">By event</button>
+      <button data-group="sources" aria-pressed="false">By source</button>
     </div>
     <label class="row check"><input type="checkbox" id="only"> Only companies and schools</label>
   </div>
   <div id="users"></div>
   <div id="events" class="box" hidden></div>
+  <div id="sources" class="box" hidden></div>
+  <p class="soft" id="source-note" hidden>Direct means the browser gave no source: a typed address, a bookmark, or a link in an email, PDF or app.</p>
   <h2>Make a link for one company</h2>
   <p>People on home wifi show up as their internet provider. A link made for one company shows who it was for, wherever it is opened.</p>
   <div class="row"><label for="tag">Company</label><input id="tag" placeholder="figma" maxlength="40"><button id="copy">Copy link</button></div>

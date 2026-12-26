@@ -27,10 +27,11 @@
       view = newId();
       shownFor = 0;
       shownAt = null;
-      let referrer = '';
+      // Where they came from: a utm_source on the link if there is one, or the site that linked here.
+      let referrer = embedded ? '' : (new URLSearchParams(location.search).get('utm_source') || '').toLowerCase().replace(/[^a-z0-9.-]/g, '');
       try {
         const host = new URL(document.referrer).host;
-        if (host !== location.host) referrer = host;
+        if (!referrer && host !== location.host) referrer = host;
       } catch {}
       send({ type: 'view', referrer });
     }
