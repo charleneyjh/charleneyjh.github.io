@@ -1,5 +1,6 @@
 // Returns the saved visits to whoever has the password.
 import { createHash, timingSafeEqual } from 'node:crypto';
+import { AMAZON_OFFICE } from './_lib/company.mjs';
 import { redis, ipCode, clientIp, reply } from './_lib/store.mjs';
 
 const hash = s => createHash('sha256').update(s).digest();
@@ -17,8 +18,11 @@ export async function GET(request) {
       await redis(['INCR', key], ['EXPIRE', key, 900]);
       return reply({ error: 'password' }, 401);
     }
-    const [rows] = await redis(['LRANGE', 'events', 0, -1]);
-    return reply({ events: rows.map(r => JSON.parse(r)) });
+    // `applications` is private: it is kept only in the store, and only sent after the password check.
+    const [rows, applications] = await redis(['LRANGE', 'events', 0, -1], ['GET', 'applications']);
+    const events = rows.map(r => JSON.parse(r));
+    for (const e of events) if (AMAZON_OFFICE.test(e.name)) e.kind = 'company';
+    return reply({ events, applications: JSON.parse(applications || '[]') });
   } catch (error) {
     console.error('Visits not loaded:', error.message);
     return reply({ error: 'store' }, 502);

@@ -6,6 +6,8 @@ import { isIPv6 } from 'node:net';
 
 const HOME = /comcast|xfinity|charter comm|spectrum|\bcox comm|verizon|vzw|at&t|\batt-|\batt\.(com|net)|att services|t-mobile|tmobile|sprint|centurylink|lumen|level ?3|frontier comm|optimum|altice|cablevision|mediacom|windstream|google fiber|sonic\.net|sonic telecom|starry|webpass|monkeybrains|\brcn\b|astound|wideopenwest|starlink|space exploration|rogers|bell canada|telus|shaw comm|videotron|vodafone|telefonica|orange s\.?a|deutsche telekom|british telecom|\bbt-|virgin media|sky uk|telstra|optus|chinanet|china (telecom|mobile|unicom)|unicom|cmcc|\bntt\b|kddi|softbank|\bjio\b|airtel|singtel|broadband|telecom|telekom|cellular|wireless|\bmobile\b|cable|\bisp\b|internet service|residential|dsl|fiber|fibre/i;
 const CLOUD = /amazon(?!\.com)|\baws\b|google cloud|google-cloud|microsoft|azure|msft|digitalocean|linode|akamai|ovh|hetzner|vultr|choopa|constant company|oracle cloud|cloudflare|fastly|leaseweb|m247|datacamp|cdn77|zscaler|netskope|palo alto networks|prisma access|icloud|private relay|nordvpn|expressvpn|mullvad|proton|packethub|tzulo|quadranet|psychz|hosting|datacenter|data center|\bvpn\b|\bvps\b|colo(cation|crossing)|servers?\b/i;
+// Amazon's own offices, as opposed to the servers it rents out.
+export const AMAZON_OFFICE = /amazon corporate/i;
 const SCHOOL = /universit|college|school|institute of technology|\bacademy\b|\.edu\b|\.ac\.[a-z]{2}\b/i;
 const REGISTRY = /(^|\.)(arin|ripe|apnic|lacnic|afrinic|registro|nic)\.(net|br|ad\.jp)$/i;
 const PUBLIC_MAIL = /^(gmail|outlook|hotmail|yahoo|icloud|qq|163)\./i;
@@ -52,7 +54,7 @@ export function classify({ registry, network, host }) {
   let kind = 'company';
   if (!name) kind = 'unknown';
   else if (SCHOOL.test(`${name} ${registry.domain} ${hostDomain}`)) kind = 'school';
-  else if (CLOUD.test(name)) kind = 'cloud';
+  else if (CLOUD.test(name) && !AMAZON_OFFICE.test(name)) kind = 'cloud';
   else if (HOME.test(name)) kind = 'home';
   // A bare network code (such as "US-NET-12") on a phone company's network is not a company name.
   else if (/^[A-Z0-9_-]+$/.test(name) && HOME.test(network)) kind = 'home';
