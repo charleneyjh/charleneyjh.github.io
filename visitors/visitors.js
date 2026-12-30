@@ -1,12 +1,12 @@
 const $ = id => document.getElementById(id);
-const LABEL = { home: 'Home or mobile internet', cloud: 'Cloud or VPN', school: 'School', unknown: 'Not identified' };
+const LABEL = { home: 'Home or mobile internet', cloud: 'Cloud, VPN or security service', school: 'School', unknown: 'Not identified' };
 const ERRORS = {
   password: 'That password is not right.',
   wait: 'Too many tries. Wait 15 minutes, then try again.',
   setup: 'The tracker is not set up yet. It needs its storage and a password in Vercel.',
   store: 'The saved visits could not be loaded. Try again in a minute.'
 };
-let events = [], applications = [], group = 'users';
+let events = [], group = 'users';
 
 const el = (tag, className, ...children) => {
   const node = document.createElement(tag);
@@ -61,54 +61,18 @@ function groupUsers(rows) {
   }).sort((a, b) => b.at - a.at);
 }
 
-// Some networks hide the visitor's company: home internet, and the security services that work computers go through.
-const WORK_PROXY = /zscaler|netskope|palo alto|prisma/i, HIDDEN = /zscaler|netskope|palo alto|prisma|cloudflare/i;
-const kindLabel = who => WORK_PROXY.test(who.name) ? 'Work computer, company hidden' : /cloudflare/i.test(who.name) ? 'VPN, company hidden' : LABEL[who.kind];
-const HOUR = 3600e3, DAY = 24 * HOUR;
-const listNames = names => new Intl.ListFormat('en', { type: 'disjunction' }).format(names);
-const day = at => new Date(at).toLocaleDateString([], { month: 'short', day: 'numeric' });
-
-// Guesses who a hidden visitor could be, from when Charlene applied to or heard from each company.
-// Points: in touch within 12 hours of the visit 3, within 2 days 2; turned down within a day after it 2;
-// applied in the 3 days before 1; an office in the visitor's city 1. A guess needs 3.
-function guesses(u) {
-  if (u.tag || (u.who.kind !== 'home' && !HIDDEN.test(u.who.name))) return [];
-  const best = applications.map(a => {
-    let top = { points: 0 };
-    for (const { at } of u.visits) {
-      if (a.closed && at > Date.parse(a.closed)) continue;
-      const why = [];
-      let points = 0;
-      const near = (a.contacts || []).map(c => Date.parse(c) - at).sort((x, y) => Math.abs(x) - Math.abs(y))[0];
-      if (Math.abs(near) <= 2 * DAY) {
-        const hours = Math.round(Math.abs(near) / HOUR);
-        points += Math.abs(near) <= 12 * HOUR ? 3 : 2;
-        why.push(`you were in touch ${hours ? plural(hours, 'hour') : 'less than an hour'} ${near < 0 ? 'before' : 'after'} the ${when(at)} visit`);
-      }
-      if (a.closed && Date.parse(a.closed) - at <= DAY) { points += 2; why.push(`they replied no on ${day(a.closed)}`); }
-      const applied = (a.applied || []).map(d => Date.parse(d)).filter(d => at >= d && at - d <= 3 * DAY).pop();
-      if (applied) { points++; why.push(`you applied ${day(applied)}`); }
-      if (points && a.cities?.includes(u.who.city)) { points++; why.push(`they have an office in ${u.who.city}`); }
-      if (points > top.points) top = { name: a.name, points, why };
-    }
-    return top;
-  }).filter(g => g.points >= 3).sort((a, b) => b.points - a.points);
-  // When more than three fit equally well, naming any of them would be random.
-  return best.length > 3 && best[3].points === best[2].points ? best.filter(g => g.points > best[3].points) : best.slice(0, 3);
-}
-const applicationFor = who => who.kind === 'company' && who.domain
-  && applications.find(a => a.domains?.includes(who.domain));
-
-const isWork = u => Boolean(u.tag) || u.who.kind === 'company' || u.who.kind === 'school';
+// Only a company's or school's own network says who the visitor is. Anything else is shown as unknown, with the network name.
+const isNamed = who => who.kind === 'company' || who.kind === 'school';
+const nameOf = u => u.tag || (isNamed(u.who) ? u.who.name : `Company unknown (${u.who.name})`);
+const isWork = u => Boolean(u.tag) || isNamed(u.who);
 
 function userCard(u) {
   const { who } = u;
-  const about = [kindLabel(who), who.domain].filter(Boolean).join(', ');
-  const back = u.count > 1, maybe = guesses(u), known = applicationFor(who);
+  const about = isNamed(who) ? [LABEL[who.kind], who.domain].filter(Boolean).join(', ')
+    : who.kind === 'unknown' ? 'Network not identified' : `Network: ${who.name} (${LABEL[who.kind].replace(/^./, c => c.toLowerCase())})`;
+  const back = u.count > 1;
   const summary = el('summary', '',
-    el('span', '', el('b', '', u.tag || who.name), small(u.tag ? `From your link, on ${who.name}` : about),
-      maybe.length ? el('span', 'guess', `Possibly ${listNames(maybe.map(g => g.name))}`) : '',
-      known ? el('span', 'guess', 'You applied here') : ''),
+    el('span', '', el('b', '', u.tag || (isNamed(who) ? who.name : 'Company unknown')), small(u.tag ? `From your link, on ${who.name}` : about)),
     el('span', back ? 'badge back' : 'badge', back ? 'Returning' : 'New'),
     el('span', '', sourceName(u.visits[0].referrer), small('Source')),
     el('span', '', when(u.visits[0].at), small([who.city, who.country].filter(Boolean).join(', '))),
@@ -118,14 +82,11 @@ function userCard(u) {
     el('ol', '', ...v.pages.map(p => el('li', '',
       el('span', '', pageName(p.page), small(p.clicks.length ? `Clicked: ${p.clicks.join(', ')}` : '')),
       el('span', '', duration(p.seconds)))))));
-  const reasons = maybe.length ? el('div', 'visit', el('h3', '', 'Why these guesses'),
-    el('ol', '', ...maybe.map(g => el('li', '', el('span', '', g.name, small(`${g.why.join(', ')}.`.replace(/^./, c => c.toUpperCase())))))),
-    small('This is a guess from dates in your email. The visit itself does not name a company.')) : '';
-  return el('details', 'user', summary, reasons, ...visits);
+  return el('details', 'user', summary, ...visits);
 }
 
 function eventTable(rows, users) {
-  const owner = new Map(users.flatMap(u => u.visits.map(v => [v.user, u.tag || u.who.name])));
+  const owner = new Map(users.flatMap(u => u.visits.map(v => [v.user, nameOf(u)])));
   const groups = new Map(), views = new Map();
   for (const e of rows) {
     if (e.type === 'time') { views.set(e.view, Math.max(views.get(e.view) || 0, e.seconds)); continue; }
@@ -161,7 +122,7 @@ function sourceTable(users) {
     const name = sourceName(v.referrer);
     if (!groups.has(name)) groups.set(name, { name, visits: 0, users: new Set(), who: new Set(), at: 0 });
     const g = groups.get(name);
-    g.visits++; g.users.add(v.user); g.who.add(u.tag || u.who.name); g.at = Math.max(g.at, v.at);
+    g.visits++; g.users.add(v.user); g.who.add(nameOf(u)); g.at = Math.max(g.at, v.at);
   }
   return table(['Source', 'Visits', 'Users', 'Last', 'Who'], [...groups.values()].sort((a, b) => b.visits - a.visits).map(g => {
     const name = el('th', '', g.name);
@@ -205,7 +166,6 @@ async function load(password) {
   sessionStorage.setItem('visitors-password', password);
   localStorage.setItem('skip-my-visits', '1');
   events = data.events;
-  applications = data.applications || [];
   $('login').hidden = true;
   $('board').hidden = false;
   draw(); drawLink();

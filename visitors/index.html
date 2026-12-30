@@ -26,7 +26,6 @@ button[aria-pressed=true]{background:var(--wash);border-color:var(--accent);font
 .user summary::-webkit-details-marker{display:none}.user summary:after{content:'';width:8px;height:8px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .user[open] summary:after{transform:rotate(225deg)}
 .user b{display:block;font-weight:600;overflow-wrap:anywhere}small{display:block;color:var(--soft);font-size:13px;font-weight:400}
-.guess{display:block;color:var(--accent);font-size:14px;font-weight:600}
 .badge{justify-self:start;font-size:13px;padding:2px 10px;border-radius:99px;border:1px solid var(--line)}.badge.back{background:var(--wash);border-color:var(--wash);color:var(--accent);font-weight:600}
 .visit{border-top:1px solid var(--line);padding:14px 16px}.visit h3{font-size:14px;margin:0 0 8px}.visit h3 small{display:inline;margin-left:8px}
 .visit ol{list-style:none;margin:0;padding:0}.visit li{display:flex;justify-content:space-between;gap:16px;padding:6px 0}.visit li span:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -60,7 +59,7 @@ code{font-size:14px;overflow-wrap:anywhere}
   <div id="sources" class="box" hidden></div>
   <p class="soft" id="source-note" hidden>Direct means the browser gave no source: a typed address, a bookmark, or a link in an email, PDF or app.</p>
   <h2>Make a link for one company</h2>
-  <p>People on home wifi show up as their internet provider. A link made for one company shows who it was for, wherever it is opened.</p>
+  <p>People on home wifi, a phone or a VPN show up as company unknown. A link made for one company shows who it was for, wherever it is opened.</p>
   <div class="row"><label for="tag">Company</label><input id="tag" placeholder="figma" maxlength="40"><button id="copy">Copy link</button></div>
   <p class="soft" style="margin-top:12px"><code id="link"></code></p>
   <p class="soft">Visits from this browser are not counted. IP addresses are not saved.</p>
